@@ -80,14 +80,17 @@ export default function App() {
     const verifyActiveSession = async () => {
       try {
         const res = await nativeFetch('/api/auth/me');
+        const data = await res.json().catch(() => ({}));
         if (res.status === 401) {
-          const data = await res.json().catch(() => ({}));
           if (data?.code === 'SESSION_REPLACED') {
             handleSessionReplaced(data.error);
           } else {
             setUser(null);
             setIsAuthOpen(true);
           }
+        } else if (!data?.user) {
+          setUser(null);
+          setIsAuthOpen(true);
         }
       } catch (err) {}
     };
