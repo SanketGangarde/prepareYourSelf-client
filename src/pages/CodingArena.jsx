@@ -221,8 +221,8 @@ export default function CodingArena({ user = null }) {
       {/* Top Arena Toolbar */}
       <div className="glass-card" style={{ padding: '16px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative', minWidth: '210px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', flex: '1 1 auto' }}>
+            <div style={{ position: 'relative', flex: '1 1 200px', maxWidth: '100%' }}>
               <Search size={14} color="#64748B" style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
               <input
                 type="text"
@@ -230,7 +230,7 @@ export default function CodingArena({ user = null }) {
                 placeholder="Search title or topic..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                style={{ padding: '8px 12px 8px 32px', fontSize: '13px', width: '210px' }}
+                style={{ padding: '8px 12px 8px 32px', fontSize: '13px', width: '100%' }}
               />
             </div>
 
@@ -273,12 +273,7 @@ export default function CodingArena({ user = null }) {
           No problems match the current filter. Try clearing search or difficulty filter.
         </div>
       ) : (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
-          gap: '16px',
-          alignItems: 'start'
-        }}>
+        <div className="responsive-split-coding">
 
           {/* ==================== LEFT PANE: PROBLEM STATEMENT ==================== */}
           <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -591,7 +586,7 @@ export default function CodingArena({ user = null }) {
                       ))}
                     </div>
                     {activeProblem.sampleTestCases[activeCaseIdx] && (
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                      <div className="responsive-split-2">
                         <div>
                           <div style={{ fontSize: '11px', color: '#94A3B8', marginBottom: '4px' }}>Input</div>
                           <pre style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#F1F5F9', background: '#0A0D14', padding: '10px', borderRadius: '8px', border: '1px solid var(--border-color)', margin: 0, overflowX: 'auto' }}>

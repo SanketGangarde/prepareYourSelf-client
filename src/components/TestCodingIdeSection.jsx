@@ -208,7 +208,7 @@ export default function TestCodingIdeSection({
         </div>
       ) : (
         /* Split-Pane Interview Coding IDE */
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) minmax(420px, 1.35fr)', gap: '16px', alignItems: 'start' }}>
+        <div className="responsive-split-test-coding">
           {/* Left Pane: Problem Description & Visible Test Cases */}
           <div className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxHeight: '760px', overflowY: 'auto' }}>
             <div>

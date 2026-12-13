@@ -12,6 +12,7 @@ import Profile from './pages/Profile';
 export default function App() {
   const [activeTab, setActiveTab] = useState('plan');
   const [mcqSubject, setMcqSubject] = useState('ALL');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Passport User Auth State
   const [user, setUser] = useState(null);
@@ -148,7 +149,13 @@ export default function App() {
           opacity: isUnauthenticated ? 0.92 : 1
         }}
       >
-        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} user={user} />
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          user={user}
+          isMobileOpen={mobileNavOpen}
+          onCloseMobile={() => setMobileNavOpen(false)}
+        />
 
         <div className="main-wrapper">
           <TopBar
@@ -156,7 +163,11 @@ export default function App() {
             user={user}
             onOpenAuth={() => setIsAuthOpen(true)}
             onLogout={handleLogout}
-            onOpenProfile={() => setActiveTab('profile')}
+            onOpenProfile={() => {
+              setActiveTab('profile');
+              setMobileNavOpen(false);
+            }}
+            onToggleMobileNav={() => setMobileNavOpen(prev => !prev)}
           />
 
           <main className="content-body">

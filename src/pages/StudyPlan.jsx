@@ -201,7 +201,7 @@ export default function StudyPlan({ onStartMCQTest, onOpenCodingArena }) {
             ))}
           </div>
 
-          <div style={{ minWidth: '210px' }}>
+          <div style={{ flex: '1 1 210px', maxWidth: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#94A3B8', marginBottom: '4px' }}>
               <span>Plan Progress</span>
               <strong style={{ color: '#34D399' }}>{completedDaysCount}/{schedule.length} Days ({completionPct}%)</strong>
@@ -298,15 +298,12 @@ export default function StudyPlan({ onStartMCQTest, onOpenCodingArena }) {
                   {activeDay.sessions.map((sess, idx) => (
                     <div
                       key={idx}
+                      className="responsive-plan-row"
                       style={{
                         background: '#121824',
                         padding: '16px',
                         borderRadius: '14px',
-                        border: '1px solid var(--border-color)',
-                        display: 'grid',
-                        gridTemplateColumns: 'minmax(175px, auto) 1fr',
-                        gap: '16px',
-                        alignItems: 'center'
+                        border: '1px solid var(--border-color)'
                       }}
                     >
                       <div style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.25)', padding: '10px 12px', borderRadius: '10px' }}>

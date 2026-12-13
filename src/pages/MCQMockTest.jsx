@@ -639,7 +639,7 @@ export default function MCQMockTest({ initialSubject = 'ALL', user = null, onUse
                 )}
               </div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '16px' }}>
                 {filteredTests.map(test => {
                   const cooldown = getLiveCooldown(test);
                   const isCooldownLocked = cooldown.isLocked;
@@ -1096,7 +1096,7 @@ export default function MCQMockTest({ initialSubject = 'ALL', user = null, onUse
 
           {/* MCQ Section */}
           {activeSection === 'mcq' && hasMcqSection && activeQuestion && (
-            <div style={{ display: 'grid', gridTemplateColumns: '3fr 1fr', gap: '24px' }}>
+            <div className="responsive-split-3-1">
               <div className="glass-card">
                 {submitError && (
                   <div style={{ background: 'rgba(244, 63, 94, 0.15)', border: '1px solid #F43F5E', color: '#FDA4AF', padding: '12px 16px', borderRadius: '10px', marginBottom: '16px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>

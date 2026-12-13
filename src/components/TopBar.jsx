@@ -1,7 +1,7 @@
 import React from 'react';
-import { User, LogIn, LogOut, Cpu, ShieldCheck, Crown, GraduationCap } from 'lucide-react';
+import { User, LogIn, LogOut, Cpu, ShieldCheck, Crown, GraduationCap, Menu } from 'lucide-react';
 
-export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenProfile }) {
+export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenProfile, onToggleMobileNav }) {
   const isAdmin = user?.role === 'admin';
 
   const titles = {
@@ -32,24 +32,34 @@ export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenPr
 
   return (
     <header className="top-bar">
-      <div className="page-title-group">
-        <h1>{current.title}</h1>
-        <p>{current.desc}</p>
+      <div className="top-bar-left">
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={onToggleMobileNav}
+          aria-label="Open navigation menu"
+        >
+          <Menu size={20} />
+        </button>
+        <div className="page-title-group">
+          <h1>{current.title}</h1>
+          <p>{current.desc}</p>
+        </div>
       </div>
 
       <div className="top-stats">
-        <div className="stat-chip" style={{ borderColor: 'rgba(139, 92, 246, 0.3)', color: '#C084FC' }}>
+        <div className="stat-chip hide-on-mobile" style={{ borderColor: 'rgba(139, 92, 246, 0.3)', color: '#C084FC' }}>
           <Cpu size={16} />
           <span>1,100+ Question Engine</span>
         </div>
 
-        <div className="stat-chip" style={{ borderColor: isAdmin ? 'rgba(232, 121, 249, 0.35)' : 'rgba(59, 130, 246, 0.3)' }}>
+        <div className="stat-chip hide-on-mobile" style={{ borderColor: isAdmin ? 'rgba(232, 121, 249, 0.35)' : 'rgba(59, 130, 246, 0.3)' }}>
           {isAdmin ? <ShieldCheck size={16} color="#E879F9" /> : <GraduationCap size={16} color="#60A5FA" />}
           <span>{isAdmin ? 'Administrator Mode' : 'Student Portal'}</span>
         </div>
 
         {user ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <div
               className="stat-chip"
               onClick={onOpenProfile}
@@ -62,7 +72,7 @@ export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenPr
               }}
             >
               {isAdmin ? <ShieldCheck size={16} color="#E879F9" /> : <User size={16} color={user.isGuest ? '#FBBF24' : '#60A5FA'} />}
-              <span>{user.name}</span>
+              <span className="user-chip-name">{user.name}</span>
               <span
                 className={`badge ${isAdmin ? 'badge-purple' : (user.isGuest ? 'badge-amber' : 'badge-blue')}`}
                 style={{ padding: '2px 7px', fontSize: '10px', marginLeft: '4px' }}

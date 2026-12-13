@@ -318,7 +318,7 @@ export default function DSATracker({ initialDay = 1 }) {
       )}
 
       {/* Main Solver Workspace */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px' }}>
+      <div className="responsive-split-1-2">
         
         {/* Left: Persistent Problems List */}
         <div className="glass-card">

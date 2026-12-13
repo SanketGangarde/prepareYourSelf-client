@@ -99,10 +99,10 @@ export default function Analytics({ user = null, onOpenTests }) {
               </h2>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', maxWidth: '100%' }}>
               <select
                 className="form-select"
-                style={{ minWidth: '240px' }}
+                style={{ minWidth: '200px', maxWidth: '100%', flex: '1 1 220px' }}
                 value={selectedStudentId}
                 onChange={e => setSelectedStudentId(e.target.value)}
               >
@@ -303,7 +303,7 @@ export default function Analytics({ user = null, onOpenTests }) {
               </div>
 
               {/* Strongest vs Weakest Highlights */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '22px' }}>
+              <div className="responsive-split-2" style={{ marginTop: '22px' }}>
                 <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', padding: '12px', borderRadius: '10px' }}>
                   <div style={{ fontSize: '11px', fontWeight: '700', color: '#34D399', marginBottom: '6px' }}>STRONGEST TOPICS</div>
                   {report.strongestTopics.length === 0 ? (

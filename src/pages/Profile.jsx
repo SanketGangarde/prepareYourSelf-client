@@ -409,7 +409,7 @@ export default function Profile({
       ) : null}
 
       {/* Two-column Details Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '20px' }}>
         {/* Left: Edit Account Profile */}
         <div className="glass-card">
           <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#FFF', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>

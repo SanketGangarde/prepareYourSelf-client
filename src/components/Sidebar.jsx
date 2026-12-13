@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Calendar, HelpCircle, BarChart3, Target, ShieldCheck,
-  PlusCircle, Users, Terminal, Database, User
+  PlusCircle, Users, Terminal, Database, User, X
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, setActiveTab, user }) {
+export default function Sidebar({ activeTab, setActiveTab, user, isMobileOpen = false, onCloseMobile }) {
   const isAdmin = user?.role === 'admin';
 
   const studentNavItems = [
@@ -27,36 +27,59 @@ export default function Sidebar({ activeTab, setActiveTab, user }) {
 
   const navItems = isAdmin ? adminNavItems : studentNavItems;
 
-  return (
-    <aside className="sidebar">
-      <div>
-        <div className="brand-header">
-          <div className="brand-logo" style={isAdmin ? { background: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)' } : undefined}>P</div>
-          <div>
-            <div className="brand-title">PrepareYourSelf</div>
-            <div className="brand-tag" style={isAdmin ? { color: '#E879F9' } : undefined}>
-              {isAdmin ? 'Admin Control Portal' : 'Student Placement Portal'}
-            </div>
-          </div>
-        </div>
+  const handleNavClick = (tabId) => {
+    setActiveTab(tabId);
+    onCloseMobile?.();
+  };
 
-        <ul className="nav-list">
-          {navItems.map(item => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <li
-                key={item.id}
-                className={`nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setActiveTab(item.id)}
-              >
-                <Icon size={18} />
-                <span>{item.label}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+  return (
+    <>
+      {isMobileOpen && (
+        <div
+          className="mobile-nav-overlay"
+          onClick={() => onCloseMobile?.()}
+          aria-hidden="true"
+        />
+      )}
+      <aside className={`sidebar ${isMobileOpen ? 'open' : ''}`}>
+        <div>
+          <div className="brand-header" style={{ justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div className="brand-logo" style={isAdmin ? { background: 'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)' } : undefined}>P</div>
+              <div>
+                <div className="brand-title">PrepareYourSelf</div>
+                <div className="brand-tag" style={isAdmin ? { color: '#E879F9' } : undefined}>
+                  {isAdmin ? 'Admin Control Portal' : 'Student Placement Portal'}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="mobile-sidebar-close"
+              onClick={() => onCloseMobile?.()}
+              aria-label="Close navigation menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <ul className="nav-list">
+            {navItems.map(item => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <li
+                  key={item.id}
+                  className={`nav-item ${isActive ? 'active' : ''}`}
+                  onClick={() => handleNavClick(item.id)}
+                >
+                  <Icon size={18} />
+                  <span>{item.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
       {isAdmin ? (
         <div className="glass-card" style={{ padding: '16px', borderRadius: '12px', border: '1px solid rgba(168, 85, 247, 0.3)' }}>
@@ -83,6 +106,7 @@ export default function Sidebar({ activeTab, setActiveTab, user }) {
           </p>
         </div>
       )}
-    </aside>
+      </aside>
+    </>
   );
 }
