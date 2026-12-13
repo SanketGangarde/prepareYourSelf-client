@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Calendar, HelpCircle, BarChart3, Target, ShieldCheck,
-  PlusCircle, Users, Terminal, Database, User, X
+  PlusCircle, Users, Terminal, Database, User, X, Activity
 } from 'lucide-react';
 
 export default function Sidebar({ activeTab, setActiveTab, user, isMobileOpen = false, onCloseMobile }) {
@@ -20,6 +20,7 @@ export default function Sidebar({ activeTab, setActiveTab, user, isMobileOpen = 
     { id: 'admin-tests', label: 'Manage Tests & Marks', icon: ShieldCheck },
     { id: 'admin-banks', label: 'CSV Banks & Atlas Sync', icon: Database },
     { id: 'admin-students', label: 'Students & Access Codes', icon: Users },
+    { id: 'admin-activity', label: 'Daily & Monthly Activity', icon: Activity },
     { id: 'analytics', label: 'Student Analytics', icon: BarChart3 },
     { id: 'mcq', label: 'Preview Tests Hub', icon: HelpCircle },
     { id: 'profile', label: 'Admin Profile', icon: User },

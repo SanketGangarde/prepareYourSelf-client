@@ -25,7 +25,8 @@ export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenPr
     'admin-composer': { title: 'Create Custom Test (Admin)', desc: 'Configure Free/Paid access, Aptitude/English/Technical/DSA counts, timing & marking scheme' },
     'admin-tests': { title: 'Manage Tests, Pricing & Marks', desc: 'Edit test marks, negative marking, duration, Free/Paid status & visibility' },
     'admin-banks': { title: 'CSV Banks & MongoDB Atlas Sync', desc: 'Upload CSVs for Aptitude, English, Core CS, DSA MCQs & Coding Arena and sync to MongoDB Atlas' },
-    'admin-students': { title: 'Student Access & Redeem Codes', desc: 'Grant Pro Pass, unlock paid tests for students & generate redeem codes' }
+    'admin-students': { title: 'Student Access & Redeem Codes', desc: 'Grant Pro Pass, unlock paid tests for students & generate redeem codes' },
+    'admin-activity': { title: 'Daily Logins, Active Hours & MAU', desc: 'Track how many people logged in today, active time spent, and monthly users' }
   };
 
   const current = titles[activeTab] || (isAdmin ? titles['admin-composer'] : titles.plan);

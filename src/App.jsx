@@ -7,6 +7,7 @@ import MCQMockTest from './pages/MCQMockTest';
 import CodingArena from './pages/CodingArena';
 import Analytics from './pages/Analytics';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminActivityPanel from './components/AdminActivityPanel';
 import Profile from './pages/Profile';
 
 export default function App() {
@@ -109,6 +110,41 @@ export default function App() {
     };
   }, [user?.id]);
 
+  // Active time heartbeat (counts active visible engagement in 60s intervals)
+  useEffect(() => {
+    if (!user?.id || user?.role === 'admin') return;
+
+    const sendHeartbeat = () => {
+      fetch('/api/auth/heartbeat', { method: 'POST', keepalive: true }).catch(() => {});
+    };
+
+    if (document.visibilityState === 'visible') {
+      sendHeartbeat();
+    }
+
+    const hbTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        sendHeartbeat();
+      }
+    }, 60000);
+
+    const onVisChange = () => {
+      sendHeartbeat();
+    };
+    const onPageHide = () => {
+      sendHeartbeat();
+    };
+
+    document.addEventListener('visibilitychange', onVisChange);
+    window.addEventListener('pagehide', onPageHide);
+
+    return () => {
+      clearInterval(hbTimer);
+      document.removeEventListener('visibilitychange', onVisChange);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [user?.id, user?.role]);
+
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
@@ -129,7 +165,8 @@ export default function App() {
 
   const isUnauthenticated = authChecked && !user;
   const isAdmin = user?.role === 'admin';
-  const isAdminTab = activeTab.startsWith('admin-');
+  const isAdminActivityTab = activeTab === 'admin-activity';
+  const isAdminTab = activeTab.startsWith('admin-') && !isAdminActivityTab;
   const adminSubTab =
     activeTab === 'admin-tests' ? 'tests'
     : activeTab === 'admin-banks' ? 'banks'
@@ -215,6 +252,10 @@ export default function App() {
             )}
 
             {/* Admin-Only Views */}
+            {isAdmin && isAdminActivityTab && (
+              <AdminActivityPanel />
+            )}
+
             {isAdmin && isAdminTab && (
               <AdminDashboard
                 forcedSubTab={adminSubTab}
