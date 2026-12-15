@@ -5,6 +5,7 @@ import AuthModal from './components/AuthModal';
 import StudyPlan from './pages/StudyPlan';
 import MCQMockTest from './pages/MCQMockTest';
 import CodingArena from './pages/CodingArena';
+import SqlArena from './pages/SqlArena';
 import Analytics from './pages/Analytics';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminActivityPanel from './components/AdminActivityPanel';
@@ -225,6 +226,10 @@ export default function App() {
             )}
 
             {/* Shared Views (Role-aware behavior inside components) */}
+            {user && activeTab === 'sql' && (
+              <SqlArena key={user.id} user={user} />
+            )}
+
             {user && activeTab === 'mcq' && (
               <MCQMockTest
                 key={user.id}

@@ -11,6 +11,7 @@ export default function Sidebar({ activeTab, setActiveTab, user, isMobileOpen = 
     { id: 'plan', label: 'Study Plan Feed', icon: Calendar },
     { id: 'mcq', label: 'Mock Tests & Drills', icon: HelpCircle },
     { id: 'coding', label: 'Coding Arena (LeetCode)', icon: Terminal },
+    { id: 'sql', label: 'SQL Arena (5 Dialects)', icon: Database },
     { id: 'analytics', label: 'My Aptitude Analytics', icon: BarChart3 },
     { id: 'profile', label: 'My Profile', icon: User },
   ];
@@ -23,6 +24,7 @@ export default function Sidebar({ activeTab, setActiveTab, user, isMobileOpen = 
     { id: 'admin-activity', label: 'Daily & Monthly Activity', icon: Activity },
     { id: 'analytics', label: 'Student Analytics', icon: BarChart3 },
     { id: 'mcq', label: 'Preview Tests Hub', icon: HelpCircle },
+    { id: 'sql', label: 'SQL Arena (5 Dialects)', icon: Database },
     { id: 'profile', label: 'Admin Profile', icon: User },
   ];
 

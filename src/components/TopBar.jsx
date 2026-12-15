@@ -14,6 +14,10 @@ export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenPr
       title: 'Coding Arena (LeetCode Practice)',
       desc: 'Write, run, and judge solutions in JS, Python, C++ & Java against curated problem test cases'
     },
+    sql: {
+      title: 'SQL Practice Arena (5 Dialects)',
+      desc: 'Practice PostgreSQL, MySQL, MS SQL Server, Oracle SQL & SQLite on Employee & Department schemas'
+    },
     analytics: {
       title: isAdmin ? 'Student Aptitude Cohort Analytics' : 'My Aptitude Performance Analytics',
       desc: isAdmin ? 'Inspect real test & drill scores across all registered students' : 'Track your real Aptitude score, topic accuracy, pace & weak areas'
