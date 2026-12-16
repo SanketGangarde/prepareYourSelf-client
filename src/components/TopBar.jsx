@@ -3,9 +3,9 @@ import { User, LogIn, LogOut, Cpu, ShieldCheck, Crown, GraduationCap, Menu } fro
 
 function getInitialLiveStudents() {
   const hour = new Date().getHours();
-  if (hour >= 18 && hour <= 23) return 42 + (hour % 11); // 42..52 evening study peak
-  if (hour >= 10 && hour < 18) return 31 + (hour % 9);   // 31..39 daytime
-  return 16 + (hour % 7);                                // 16..22 late night / early morning
+  if (hour >= 18 && hour <= 23) return 16 + (hour % 6); // 16..21 evening peak
+  if (hour >= 10 && hour < 18) return 10 + (hour % 8);  // 10..17 daytime
+  return 4 + (hour % 5);                                // 4..8 late night / early morning
 }
 
 export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenProfile, onToggleMobileNav }) {
@@ -16,13 +16,11 @@ export default function TopBar({ activeTab, user, onOpenAuth, onLogout, onOpenPr
     if (isAdmin) return;
     const timer = setInterval(() => {
       setLiveUsersCount(prev => {
-        // Very slow, natural ±1 (occasionally 0 or ±2) drift within 10-100
-        const roll = Math.random();
-        if (roll < 0.25) return prev;
-        const step = roll > 0.9 ? 2 : 1;
-        const goUp = prev <= 14 ? true : prev >= 96 ? false : Math.random() < 0.52;
-        const next = goUp ? prev + step : prev - step;
-        return Math.min(100, Math.max(10, next));
+        // Very slow, natural ±1 drift strictly between 1 and 25
+        if (Math.random() < 0.3) return prev;
+        const goUp = prev <= 3 ? true : prev >= 23 ? false : Math.random() < 0.5;
+        const next = goUp ? prev + 1 : prev - 1;
+        return Math.min(25, Math.max(1, next));
       });
     }, 20000);
     return () => clearInterval(timer);
